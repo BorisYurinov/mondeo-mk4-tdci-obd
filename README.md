@@ -18,7 +18,7 @@ pro Euro IV motor se veřejně skoro nic najít nedá.
 ## Ověřené DIDy (služba `22` na `7E0`)
 | DID | FORScan | význam | přepočet | jak ověřeno | příklad odpovědi |
 |---|---|---|---|---|---|
-| `FD89` | ADBR | průměrná vzdálenost mezi regeneracemi DPF | (A·256+B)/10 km | přesná shoda 664,5 km | `62FD8919F5` |
+| `FD89` | ADBR | průměrná vzdálenost mezi regeneracemi DPF | (A·256+B)/10 km | přesná shoda s FORScanem | `62FD8919F5` |
 | `FD8A` | DSLCR | km od poslední dokončené regenerace | (A·256+B)/10 km | shoda s FORScanem | `62FD8A0573` = 139,5 km |
 | `FD88` | DSLRT | km od posledního pokusu o regeneraci | (A·256+B)/10 km | shoda s FORScanem | `62FD880410` = 104,0 km |
 | `FD87` | NOFRE | počet nepovedených regenerací | A | DID existuje, hodnota 0 sedí; nula sama přepočet nedokazuje | `62FD8700` |
