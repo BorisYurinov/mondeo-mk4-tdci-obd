@@ -24,6 +24,10 @@ pro Euro IV motor se veřejně skoro nic najít nedá.
 | `FD87` | NOFRE | počet nepovedených regenerací | A | DID existuje, hodnota 0 sedí; nula sama přepočet nedokazuje | `62FD8700` |
 | `09E2` | DP_DPF | tlak (rozdíl) na DPF | signed 16 bit / 80 kPa | DID existuje, reaguje na otáčky, řádově sedí; **přesné měřítko neověřeno** | `6209E2009B` = 1,94 kPa |
 
+Významy a vzorce DIDů původně pocházejí z komunity, hlavně z vlákna
+[TalkFord – Extra PIDs for 2.0 Duratorq](https://www.talkford.com/threads/extra-pids-for-2-0-duratorq-inside.234095/)
+a z fóra ford-galaxy.cz. My je jen ověřili na našem autě.
+
 ## Standardní PIDy (režim `01`), na tomto autě
 Podporované: `01 04 05 0B 0C 0D 0F 10 1C 1E 1F 20 21 23 2F 30 31 33 40 41 42 49 4A 4D 4E`.
 DPF, EGT ani teplotu oleje přes obecné OBD auto nedává (`70`, `78`, `7A`–`7C`, `5C`).
