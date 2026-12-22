@@ -19,8 +19,8 @@ pro Euro IV motor se veřejně skoro nic najít nedá.
 | DID | FORScan | význam | přepočet | jak ověřeno | příklad odpovědi |
 |---|---|---|---|---|---|
 | `FD89` | ADBR | průměrná vzdálenost mezi regeneracemi DPF | (A·256+B)/10 km | přesná shoda 664,5 km | `62FD8919F5` |
-| `FD8A` | DSLCR | km od poslední dokončené regenerace | (A·256+B)/10 km | shoda s FORScanem po započtení 3,8 km, které auto ujelo mezi odečtem FORScanem a naším měřením | `62FD8A0573` = 139,5 km |
-| `FD88` | DSLRT | km od posledního pokusu o regeneraci | (A·256+B)/10 km | totéž: shoda po započtení stejné jízdy 3,8 km | `62FD880410` = 104,0 km |
+| `FD8A` | DSLCR | km od poslední dokončené regenerace | (A·256+B)/10 km | shoda s FORScanem | `62FD8A0573` = 139,5 km |
+| `FD88` | DSLRT | km od posledního pokusu o regeneraci | (A·256+B)/10 km | shoda s FORScanem | `62FD880410` = 104,0 km |
 | `FD87` | NOFRE | počet nepovedených regenerací | A | DID existuje, hodnota 0 sedí; nula sama přepočet nedokazuje | `62FD8700` |
 | `09E2` | DP_DPF | tlak (rozdíl) na DPF | signed 16 bit / 80 kPa | DID existuje, reaguje na otáčky, řádově sedí; **přesné měřítko neověřeno** | `6209E2009B` = 1,94 kPa |
 

@@ -46,13 +46,13 @@ PIDY = {
 RYCHLE = ["0C", "10", "0B", "23", "04"]
 POMALE = ["05", "33", "49", "0F", "42"]
 
-# DID: (nazev, pocet bajtu, prepocet, hodnota z FORScanu 21.12.)
+# DID: (nazev, pocet bajtu, prepocet)
 DIDY = {
-    "FD8A": ("km od dokoncene regenerace", 2, lambda v: v / 10, "135,7 km"),
-    "FD88": ("km od pokusu o regeneraci", 2, lambda v: v / 10, "100,2 km"),
-    "FD89": ("prumerny interval regeneraci", 2, lambda v: v / 10, "664,5 km"),
-    "FD87": ("nepovedene regenerace", 1, int, "0"),
-    "09E2": ("tlak na DPF", 2, lambda v: round((v - 65536 if v > 32767 else v) / 80, 3), "0,8-1,0 kPa"),
+    "FD8A": ("km od dokoncene regenerace", 2, lambda v: v / 10),
+    "FD88": ("km od pokusu o regeneraci", 2, lambda v: v / 10),
+    "FD89": ("prumerny interval regeneraci", 2, lambda v: v / 10),
+    "FD87": ("nepovedene regenerace", 1, int),
+    "09E2": ("tlak na DPF", 2, lambda v: round((v - 65536 if v > 32767 else v) / 80, 3)),
 }
 
 
@@ -198,12 +198,12 @@ def krok2(e, demo):
         w.writerow(["cas", "dotaz", "nazev", "hodnota", "stav", "surova_odpoved", "ms"])
         pid(e, w, f, "0C")
         for did in list(DIDY) + ["FD8A"]:      # FD8A na konci znovu pro kontrolu
-            nazev, bajtu, prepocet, forscan = DIDY[did]
+            nazev, bajtu, prepocet = DIDY[did]
             h, stav, surove, _ = dotaz(e, w, f, "22" + did, "62" + did, bajtu, prepocet, nazev)
             if stav == "NO DATA":
                 time.sleep(1)
                 h, stav, surove, _ = dotaz(e, w, f, "22" + did, "62" + did, bajtu, prepocet, nazev)
-            print(f"{did}  {nazev:32} surova: {surove:16} -> {h if h != '' else stav}   (FORScan: {forscan})")
+            print(f"{did}  {nazev:32} surova: {surove:16} -> {h if h != '' else stav}")
             time.sleep(1)
     print("Hotovo:", out)
 
@@ -211,7 +211,7 @@ def krok2(e, demo):
 def mereni_dpf(e, sekundy, demo):
     ro.POVOLENE_DID.add("09E2")     # jen v pameti tohoto behu
     out = cesta("demo_dpf" if demo else "dpf")
-    nazev, bajtu, prepocet, _ = DIDY["09E2"]
+    nazev, bajtu, prepocet = DIDY["09E2"]
     with open(out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["cas", "dotaz", "nazev", "hodnota", "stav", "surova_odpoved", "ms"])
