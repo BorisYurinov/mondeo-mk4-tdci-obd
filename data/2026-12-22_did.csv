@@ -1,0 +1,8 @@
+cas,dotaz,nazev,hodnota,stav,surova_odpoved,ms
+15:41:05.859,010C,otacky,799.0,ok,410C0C7C,202
+15:41:06.061,22FD8A,km od dokoncene regenerace,139.5,ok,62FD8A0573,202
+15:41:07.264,22FD88,km od pokusu o regeneraci,104.0,ok,62FD880410,202
+15:41:08.468,22FD89,prumerny interval regeneraci,664.5,ok,62FD8919F5,204
+15:41:09.672,22FD87,nepovedene regenerace,0,ok,62FD8700,204
+15:41:10.926,2209E2,tlak na DPF,1.938,ok,6209E2009B,254
+15:41:12.131,22FD8A,km od dokoncene regenerace,139.5,ok,62FD8A0573,204
