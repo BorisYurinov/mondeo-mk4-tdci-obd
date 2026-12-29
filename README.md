@@ -26,7 +26,7 @@ pro Euro IV motor se veřejně skoro nic najít nedá.
 
 ### Jak je ověřen `09E2`
 Na jednom voze (Mondeo Mk4 2.0 TDCi QXBA, 2007) se mediány tlaku v pásmech MAF shodují s FORScanem v celém
-naměřeném rozsahu (do ~110 g/s). Čtení po ~2,5 s, hned po MAF. **Nešlo o souběžné měření** – porovnány dvě jízdy
+rozsahu pásem MAF 0–130 g/s. Čtení po ~2,5 s, hned po MAF. **Nešlo o souběžné měření** – porovnány dvě jízdy
 po stejné trase. Pomalé čtení (po ~14 s) dávalo při vyšším MAF o 25–45 % méně, kvůli časovému posunu.
 
 | MAF g/s | 20–30 | 90–130 |
