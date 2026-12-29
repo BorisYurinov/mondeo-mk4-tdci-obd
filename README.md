@@ -22,7 +22,21 @@ pro Euro IV motor se veřejně skoro nic najít nedá.
 | `FD8A` | DSLCR | km od poslední dokončené regenerace | (A·256+B)/10 km | shoda s FORScanem | `62FD8A0573` = 139,5 km |
 | `FD88` | DSLRT | km od posledního pokusu o regeneraci | (A·256+B)/10 km | shoda s FORScanem | `62FD880410` = 104,0 km |
 | `FD87` | NOFRE | počet nepovedených regenerací | A | DID existuje, hodnota 0 sedí; nula sama přepočet nedokazuje | `62FD8700` |
-| `09E2` | DP_DPF | tlak (rozdíl) na DPF | signed 16 bit / 80 kPa | DID existuje, reaguje na otáčky, řádově sedí; **přesné měřítko neověřeno** | `6209E2009B` = 1,94 kPa |
+| `09E2` | DP_DPF | tlak (rozdíl) na DPF | signed 16 bit / 80 kPa | ověřeno na jednom voze proti FORScanu, viz níže | `6209E2009B` = 1,94 kPa |
+
+### Jak je ověřen `09E2`
+Na jednom voze (Mondeo Mk4 2.0 TDCi QXBA, 2007) se mediány tlaku v pásmech MAF shodují s FORScanem v celém
+naměřeném rozsahu (do ~110 g/s). Čtení po ~2,5 s, hned po MAF. **Nešlo o souběžné měření** – porovnány dvě jízdy
+po stejné trase. Pomalé čtení (po ~14 s) dávalo při vyšším MAF o 25–45 % méně, kvůli časovému posunu.
+
+| MAF g/s | 20–30 | 90–130 |
+|---|---|---|
+| naše čtení `09E2`, medián kPa | 1,76 | 12,46 |
+| FORScan `DP_DPF`, medián kPa | 1,83 | 12,37 |
+
+## DIDy, které tento PCM nepodporuje
+`1445`, `03F4`, `03F5`, `046C`, `03B8` – naše řídicí jednotka odpověděla `7F 22 31` (request out of range).
+**Není to zákaz ani důkaz, že neexistují:** jiná verze softwaru jednotky nebo motor Euro 5 je mít může.
 
 Významy a vzorce DIDů původně pocházejí z komunity, hlavně z vlákna
 [TalkFord – Extra PIDs for 2.0 Duratorq](https://www.talkford.com/threads/extra-pids-for-2-0-duratorq-inside.234095/)
@@ -81,7 +95,8 @@ odpovědnost. Neprocházejte naslepo rozsahy DIDů a za jízdy se nevěnujte po�
 Verified UDS DIDs for **Ford Mondeo Mk4 2.0 TDCi QXBA (103 kW, Euro IV, DPF)**, ECU at `7E0`:
 `FD89` avg. distance between DPF regenerations, `FD8A` distance since completed regeneration,
 `FD88` distance since regeneration attempt (all `(A*256+B)/10` km), `FD87` failed regenerations (`A`),
-`09E2` DPF differential pressure (signed16/80 kPa, scale only approximate). Read-only.
+`09E2` DPF differential pressure (signed16/80 kPa, checked against FORScan on one car, not simultaneously).
+`1445`, `03F4`, `03F5`, `046C`, `03B8` are not supported by this particular ECU (`7F 22 31`). Read-only.
 
 ## Licence
 MIT (kód i data). Viz `LICENSE`.
