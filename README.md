@@ -3,6 +3,8 @@
 Ověřené identifikátory (DID) a naměřené hodnoty z jednoho konkrétního auta. Sdílíme je, protože
 pro Euro IV motor se veřejně skoro nic najít nedá.
 
+**Souhrn všeho, co víme, a jak moc je to ověřené: [SOUHRN.md](SOUHRN.md)**
+
 ## Auto
 | | |
 |---|---|

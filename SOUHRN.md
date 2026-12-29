@@ -1,0 +1,85 @@
+# Co víme o Mondeu Mk4 2.0 TDCi (QXBA) a jak moc je to ověřené
+
+Stav k 29. 12. 2026. Všechno je z **jednoho auta**: Ford Mondeo Mk4 liftback, 2.0 Duratorq TDCi QXBA (103 kW,
+Euro IV, DPF – neoriginální filtr), vyrobeno 12/2007. Jinde může platit něco jiného.
+
+**Stupně ověření**
+- ✅ **ověřeno** – naše čtení porovnáno s FORScanem
+- 🟡 **částečně** – odpovídá, ale porovnání nebo přepočet není úplný
+- 👁️ **pozorováno** – vidíme v lozích z FORScanu, Ford to takto nepopisuje
+- ❓ **hypotéza** – náš výklad, může být špatně
+
+## Projekt
+Vlastní jen-čtecí sledování DPF: malý počítač s Linuxem (Raspberry Pi) a levný Bluetooth LE adaptér ELM327.
+Cíl je poznat za jízdy, že běží regenerace, a hlídat zanášení filtru. Nic se do auta nezapisuje.
+
+## Údaje, které čteme
+| co | dotaz | přepočet | stav |
+|---|---|---|---|
+| průměrný interval regenerací (ADBR) | `22 FD89` | (A·256+B)/10 km | ✅ |
+| km od dokončené regenerace (DSLCR) | `22 FD8A` | (A·256+B)/10 km | ✅ |
+| km od pokusu o regeneraci (DSLRT) | `22 FD88` | (A·256+B)/10 km | ✅ |
+| tlak na DPF (DP_DPF) | `22 09E2` | signed 16 bit / 80 kPa | ✅ (dvě jízdy, ne souběžně) |
+| km od smazání chyb (CLR_DIST) | `01 31` | A·256+B km | ✅ |
+| nepovedené regenerace (NOFRE) | `22 FD87` | A | 🟡 vždy 0 |
+| otáčky, rychlost, chladicí kapalina, MAF, MAP, barometr, tlak v railu, zatížení, pedál, nasávaný vzduch, napětí | režim `01` | standardní OBD-II | ✅ |
+| chyby motoru | `19 02 FF` na `7E0` | – | ✅ (obecné `03`/`07` fordovské kódy neukázaly) |
+
+## Kandidáti – odpovídají, ale ověřené nejsou
+| DID | snad | přepočet (z komunity) | co jsme viděli |
+|---|---|---|---|
+| `FD94` | zanesení sazemi | odstranit nejvyšší bit, /4 | během jízdy 384–475, spíš roste; potvrdí až regenerace |
+| `051D` | teplota hlavy válců | A − 40 °C | 🟡 chodí prakticky jako chladicí kapalina |
+| `FD18` | tlak klimatizace | A·12,16 kPa | 328–413 |
+| `FD86` | průměr nepovedených regenerací | A | stále 3 |
+| `168E` | teplota paliva v railu | neznámý | jen surová hodnota |
+| `16F0` | velikost pneu | A·256+B | stále 819 |
+| `113C` | EGR (?) | neznámý | s EGR ve FORScanu nesedí, nejspíš jiná veličina |
+| `FD16` | poloha lopatek turba (?) | neznámý | vztah k FORScanu je nelineární |
+| `FD84` | saze (model) | (A·256+B)/4 | stále 419,25 – u nás bez užitku |
+
+**Tento PCM nepodporuje** (`7F 22 31`): `1445`, `03F4`, `03F5`, `046C`, `03B8`. Jiný software jednotky nebo
+motor Euro 5 je mít může.
+
+**Neznáme DID:** teplota výfuku (EGT), nafta v oleji a další údaje, které FORScan ukazuje.
+
+## Regenerace DPF (👁️ z logů FORScanu)
+| fáze | DSLRT (`FD88`) | DSLCR (`FD8A`) |
+|---|---|---|
+| běžná jízda | roste | roste |
+| začátek a průběh | **spadne na 0 a drží** | roste dál |
+| dokončená | začne počítat od 0 | **vynuluje se** |
+| přerušená | začne počítat od 0 | **nevynuluje se** |
+
+- Trvá asi 10–15 minut (15–30 km), teplota před katalyzátorem vystoupí na 550–610 °C (běžně 200–400 °C).
+- Volnoběh regeneraci nedokončí.
+- Spouští ji výpočet sazí v řídicí jednotce, ne pevný počet km: viděli jsme start po ~355 km i na ~90 % průměru.
+- ❓ ADBR se přepočítá po dokončené regeneraci a chová se jako průměr posledních asi tří intervalů.
+
+**Nevyjasněno:** po jedné dokončené regeneraci skočil DSLCR na 36,2 km místo na 0; jindy byl DSLRT o 0,5 km
+větší než DSLCR.
+
+### Pravidla pro vlastní displej
+1. `DSLRT = 0` → regenerace právě běží, nevypínat motor.
+2. Chybějící data (`NO DATA`, výpadek) **nejsou nula** – ukázat „—“.
+3. Nula hned po startu může znamenat, že minulá regenerace nedoběhla. „Běží“ hlásit, až když spadne z vyšší hodnoty.
+4. Dokončení potvrdit podle DSLCR = 0.
+
+Naše zařízení zatím žádnou regeneraci celou nezachytilo.
+
+## Tlak na DPF a průtok vzduchu
+Zanesení se pozná porovnáním tlaku **při stejném MAF** a teplotě. Tabulka referenčních hodnot je v [README](README.md).
+
+| stav | nejvyšší naměřený tlak |
+|---|---|
+| starý ucpaný filtr | 107,4 kPa (nejspíš strop čidla); MAF jen 56 g/s |
+| nový filtr, běžný provoz | 13,6–14,6 kPa |
+| nový filtr během regenerace | ~39 kPa (horké spaliny, není to porucha) |
+
+MAF: volnoběh 6–13 g/s, dálnice 25–40 g/s, nejvíc zatím naměřeno ~125 g/s. **Horní mez stanovená není**
+(❓ odhad 120–150 g/s).
+
+## Poučení z měření
+- DP a MAF číst hned po sobě. Při čtení po ~14 s vycházel tlak nad 30 g/s o 25–45 % níž, po ~2,5 s sedí.
+- Levný BLE ELM327 zvládne asi 5 dotazů za sekundu.
+- U víceramcových odpovědí oříznout výplň `AA` podle délky z prvního rámce.
