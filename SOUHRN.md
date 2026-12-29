@@ -48,22 +48,33 @@ motor Euro 5 je mít může.
 |---|---|---|
 | běžná jízda | roste | roste |
 | začátek a průběh | **spadne na 0 a drží** | roste dál |
-| dokončená | začne počítat od 0 | **vynuluje se** |
+| dokončená | začne počítat od 0 | **výrazně klesne** (na 0, jednou na 36,2) |
 | přerušená | začne počítat od 0 | **nevynuluje se** |
+
+`FD88` **drží přesně 0 po celou regeneraci** – ověřeno na třech regeneracích v lozích FORScanu:
+
+| regenerace | `FD88` = 0 po dobu | ujeto | konec |
+|---|---|---|---|
+| A | 848 s | 28,8 km | dokončená, `FD8A` → 0 |
+| B | 603 s | 19,8 km | přerušená, `FD8A` neklesl |
+| C | 605 s | 15,5 km | dokončená, `FD8A` → 36,2 |
+
+`FD88` se nuluje o 1–3 minuty dřív, než teplota před katalyzátorem překročí 500 °C, a znovu počítat začne až na konci.
 
 - Trvá asi 10–15 minut (15–30 km), teplota před katalyzátorem vystoupí na 550–610 °C (běžně 200–400 °C).
 - Volnoběh regeneraci nedokončí.
 - Spouští ji výpočet sazí v řídicí jednotce, ne pevný počet km: viděli jsme start po ~355 km i na ~90 % průměru.
 - ❓ ADBR se přepočítá po dokončené regeneraci a chová se jako průměr posledních asi tří intervalů.
 
-**Nevyjasněno:** po jedné dokončené regeneraci skočil DSLCR na 36,2 km místo na 0; jindy byl DSLRT o 0,5 km
-větší než DSLCR.
+**Nevyjasněno:** po jedné dokončené regeneraci skočil DSLCR na 36,2 km místo na 0; při přerušené (B) DSLCR
+poskočil z 303 na 379 km; jindy byl DSLRT o 0,5 km větší než DSLCR.
 
 ### Pravidla pro vlastní displej
 1. `DSLRT = 0` → regenerace právě běží, nevypínat motor.
 2. Chybějící data (`NO DATA`, výpadek) **nejsou nula** – ukázat „—“.
 3. Nula hned po startu může znamenat, že minulá regenerace nedoběhla. „Běží“ hlásit, až když spadne z vyšší hodnoty.
-4. Dokončení potvrdit podle DSLCR = 0.
+4. Dokončení potvrdit podle výrazného poklesu DSLCR (nemusí to být přesně 0).
+5. Když DSLRT začne počítat a DSLCR neklesl, regenerace nedoběhla.
 
 Naše zařízení zatím žádnou regeneraci celou nezachytilo.
 
