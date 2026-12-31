@@ -29,9 +29,9 @@ Cíl je poznat za jízdy, že běží regenerace, a hlídat zanášení filtru. 
 ## Kandidáti – odpovídají, ale ověřené nejsou
 | DID | snad | přepočet (z komunity) | co jsme viděli |
 |---|---|---|---|
-| `FD94` | zanesení sazemi | odstranit nejvyšší bit, /4 | během jízdy 384–475, spíš roste; potvrdí až regenerace |
+| `FD94` | zanesení sazemi | odstranit nejvyšší bit, /4 | roste s km od regenerace (124 po 2 km, 1182 po 245 km), kolísá; potvrdí až regenerace |
 | `051D` | teplota hlavy válců | A − 40 °C | 🟡 chodí prakticky jako chladicí kapalina |
-| `FD18` | tlak klimatizace | A·12,16 kPa | 328–413 |
+| `FD18` | tlak klimatizace | A·12,16 kPa | 328–559 (zima) |
 | `FD86` | průměr nepovedených regenerací | A | stále 3 |
 | `168E` | teplota paliva v railu | neznámý | jen surová hodnota |
 | `16F0` | velikost pneu | A·256+B | stále 819 |
@@ -111,7 +111,7 @@ Klidná jízda = teplý motor, přidaný plyn, zátěž 10–50 %, rychlost nad 
 k `FD88` = 0. **Sám nestačí:** nulu ukazuje i při velké zátěži a často při brzdění motorem.
 
 ## Tlak na DPF a průtok vzduchu
-Zanesení se pozná porovnáním tlaku **při stejném MAF** a teplotě. Tabulka referenčních hodnot je v [README](README.md).
+Zanesení se pozná porovnáním tlaku **při stejném MAF** a teplotě. Meze jsou v [HODNOTY.md](HODNOTY.md), průběh kolem regenerace v [README](README.md).
 
 | stav | nejvyšší naměřený tlak |
 |---|---|

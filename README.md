@@ -3,7 +3,8 @@
 Ověřené identifikátory (DID) a naměřené hodnoty z jednoho konkrétního auta. Sdílíme je, protože
 pro Euro IV motor se veřejně skoro nic najít nedá.
 
-**Souhrn všeho, co víme, a jak moc je to ověřené: [SOUHRN.md](SOUHRN.md)**
+- **[HODNOTY.md](HODNOTY.md)** – všechny PIDy a DIDy, normální hodnoty, co je OK a co ne
+- **[SOUHRN.md](SOUHRN.md)** – co víme, jak moc je to ověřené a jak poznat regeneraci
 
 ## Auto
 | | |
@@ -51,15 +52,7 @@ a z fóra ford-galaxy.cz. My je jen ověřili na našem autě.
 Podporované: `01 04 05 0B 0C 0D 0F 10 1C 1E 1F 20 21 23 2F 30 31 33 40 41 42 49 4A 4D 4E`.
 DPF, EGT ani teplotu oleje přes obecné OBD auto nedává (`70`, `78`, `7A`–`7C`, `5C`).
 
-| PID | veličina | naměřené normální hodnoty (FORScan) |
-|---|---|---|
-| `0C` | otáčky | volnoběh ~800 |
-| `05` | chladicí kapalina | 75–78 °C za tepla |
-| `10` | MAF | volnoběh ~13 g/s, maximum ~117 g/s |
-| `0B` − `33` | plnicí tlak | maximum 1,25–1,47 bar |
-| `23` | tlak v railu | volnoběh ~375 bar, maximum ~1590 bar |
-| `04` | zatížení | volnoběh teplý 17–18 %, studený ~31 % |
-| `42` | napětí PCM | za jízdy 14,2–14,75 V |
+Přepočty, normální hodnoty a meze: **[HODNOTY.md](HODNOTY.md)**.
 
 **Chyby:** obecné `03`/`07` fordovské kódy neukázaly. Fungovalo čtení `19 02 FF` na `7E0` (s `ATSH7E0`).
 
@@ -103,6 +96,7 @@ Verified UDS DIDs for **Ford Mondeo Mk4 2.0 TDCi QXBA (103 kW, Euro IV, DPF)**, 
 `09E2` DPF differential pressure (signed16/80 kPa, checked against FORScan on one car, not simultaneously).
 Partially verified: `113C` commanded EGR, `(A*256+B)/327.67` % (command, not actual valve position).
 `1445`, `03F4`, `03F5`, `046C`, `03B8` are not supported by this particular ECU (`7F 22 31`). Read-only.
+Normal values and warning limits for all PIDs/DIDs (Czech tables): [HODNOTY.md](HODNOTY.md).
 
 ## Licence
 MIT (kód i data). Viz `LICENSE`.
