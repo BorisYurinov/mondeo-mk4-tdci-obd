@@ -47,17 +47,19 @@ motor Euro 5 je mít může.
 | fáze | DSLRT (`FD88`) | DSLCR (`FD8A`) |
 |---|---|---|
 | běžná jízda | roste | roste |
-| začátek a průběh | **spadne na 0 a drží** | roste dál |
-| dokončená | začne počítat od 0 | **výrazně klesne** (na 0, jednou na 36,2) |
-| přerušená | začne počítat od 0 | **nevynuluje se** |
+| začátek a průběh | **spadne na 0 a drží** | **stojí** na poslední hodnotě |
+| konec, dokončená | začne počítat od 0 | **výrazně klesne** (na 0, jednou na 36,2) |
+| konec, nedokončená | začne počítat od 0 | **neklesne** (jednou skočil z 303 na 379) |
 
 `FD88` **drží přesně 0 po celou regeneraci** – ověřeno na třech regeneracích v lozích FORScanu:
 
-| regenerace | `FD88` = 0 po dobu | ujeto | konec |
-|---|---|---|---|
-| A | 848 s | 28,8 km | dokončená, `FD8A` → 0 |
-| B | 603 s | 19,8 km | přerušená, `FD8A` neklesl |
-| C | 605 s | 15,5 km | dokončená, `FD8A` → 36,2 |
+| regenerace | `FD88` = 0 po dobu | ujeto | `FD8A` během ní | konec |
+|---|---|---|---|---|
+| A | 848 s | 28,8 km | stojí na 174,3 | dokončená, `FD8A` → 0 |
+| B | 603 s | 19,8 km | stojí na 303,2 | nejspíš nedokončená, `FD8A` → 378,7 |
+| C | 605 s | 15,5 km | stojí na 628,8 | dokončená, `FD8A` → 36,2 |
+
+`FD8A` skočí na novou hodnotu až na úplném konci, asi 4 sekundy předtím, než `FD88` začne znovu počítat.
 
 `FD88` se nuluje o 1–3 minuty dřív, než teplota před katalyzátorem překročí 500 °C, a znovu počítat začne až na konci.
 
@@ -66,7 +68,7 @@ motor Euro 5 je mít může.
 - Spouští ji výpočet sazí v řídicí jednotce, ne pevný počet km: viděli jsme start po ~355 km i na ~90 % průměru.
 - ❓ ADBR se přepočítá po dokončené regeneraci a chová se jako průměr posledních asi tří intervalů.
 
-**Nevyjasněno:** po jedné dokončené regeneraci skočil DSLCR na 36,2 km místo na 0; při přerušené (B) DSLCR
+**Nevyjasněno:** po jedné dokončené regeneraci skočil DSLCR na 36,2 km místo na 0; při nedokončené (B) DSLCR
 poskočil z 303 na 379 km; jindy byl DSLRT o 0,5 km větší než DSLCR.
 
 ### Pravidla pro vlastní displej
@@ -75,6 +77,7 @@ poskočil z 303 na 379 km; jindy byl DSLRT o 0,5 km větší než DSLCR.
 3. Nula hned po startu může znamenat, že minulá regenerace nedoběhla. „Běží“ hlásit, až když spadne z vyšší hodnoty.
 4. Dokončení potvrdit podle výrazného poklesu DSLCR (nemusí to být přesně 0).
 5. Když DSLRT začne počítat a DSLCR neklesl, regenerace nedoběhla.
+6. Nečekat, že DSLCR během regenerace poroste. Stojící hodnota není výpadek dat.
 
 Naše zařízení zatím žádnou regeneraci celou nezachytilo.
 
@@ -116,10 +119,13 @@ Zanesení se pozná porovnáním tlaku **při stejném MAF** a teplotě. Meze js
 | stav | nejvyšší naměřený tlak |
 |---|---|
 | starý ucpaný filtr | 107,4 kPa (nejspíš strop čidla); MAF jen 56 g/s |
-| nový filtr, běžný provoz | 13,6–14,6 kPa |
-| nový filtr během regenerace | ~39 kPa (horké spaliny, není to porucha) |
+| nový filtr, běžný provoz | 36,1 kPa (plný plyn, MAF 126 g/s, asi 200 km od regenerace) |
+| nový filtr během regenerace | ~46 kPa (horké spaliny, není to porucha) |
 
-MAF: volnoběh 6–13 g/s, dálnice 25–40 g/s, nejvíc zatím naměřeno ~125 g/s. **Horní mez stanovená není**
+**Samotné maximum nic neříká**, tlak závisí na průtoku vzduchu a na tom, kolik sazí je ve filtru. Při MAF kolem 100 g/s jsme
+naměřili 12,6 kPa asi 90 km od regenerace a 23,5 kPa asi 220 km od ní. Normál a meze podle MAF: [HODNOTY.md](HODNOTY.md).
+
+MAF: volnoběh 6–13 g/s, dálnice 25–40 g/s, nejvíc zatím naměřeno ~126 g/s. **Horní mez stanovená není**
 (❓ odhad 120–150 g/s).
 
 ## Poučení z měření

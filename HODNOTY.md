@@ -17,7 +17,7 @@ podle těchto dat a běžné praxe: znamená „podívej se na to pořádnou dia
 | `0C` | otáčky | (A·256+B)/4 | teplý volnoběh 796–823 | volnoběh mimo 750–850 déle než 30 s |
 | `0D` | rychlost | A km/h | – | – |
 | `05` | chladicí kapalina | A − 40 °C | po zahřátí 75–81, nejvíc 88 | přes 100; pod 70 po 15 min jízdy (termostat?) |
-| `10` | průtok vzduchu (MAF) | (A·256+B)/100 g/s | volnoběh teplý 6–9, studený 8–14; plný plyn 79–125 | pod 70 při zátěži nad 90 % a nad 2200 ot. déle než 3 s |
+| `10` | průtok vzduchu (MAF) | (A·256+B)/100 g/s | volnoběh teplý 6–9, studený 8–14; plný plyn 79–126 | pod 70 při zátěži nad 90 % a nad 2200 ot. déle než 3 s |
 | `0B` | tlak v sání (MAP), absolutní | A kPa | teplý volnoběh 95–99; plný plyn 198–241 | viz plnicí tlak |
 | `33` | atmosférický tlak | A kPa | 95–101 | – |
 | `0B` − `33` | plnicí tlak | – | plný plyn 110–147 kPa | pod 50 kPa při plném plynu a nad 1700 ot. déle než 3 s |
@@ -95,6 +95,7 @@ Při 0–10 % brzdí motor, proto je tam vzduchu víc. S ucpaným filtrem bylo m
 | hodnota | běžně | při regeneraci |
 |---|---|---|
 | `FD88` | roste | **0 po celou dobu** |
+| `FD8A` | roste | stojí, na konci skočí na novou hodnotu |
 | tlak na DPF při 60–90 g/s | medián 17 | medián 19, až 38 kPa |
 | tlak na DPF při 90–130 g/s | medián 20 | medián 37, až 46 kPa |
 | MAP při malé zátěži | 97–110 kPa | 70–85 kPa, tedy pod atmosférickým |

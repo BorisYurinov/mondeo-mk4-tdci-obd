@@ -69,7 +69,8 @@ Naše měření přes `09E2` ve stání, motor 35–42 °C: ~800 ot. 1,54 kPa (M
 
 ## Regenerace (pozorováno ve FORScanu)
 Trvá ~10–15 minut jízdy, teplota před katalyzátorem (EGT) 550–610 °C místo běžných 200–400 °C.
-Po dokončené regeneraci spadne DSLCR na 0; DSLRT spadne na 0 už při pokusu.
+DSLRT (`FD88`) spadne na 0 už při pokusu a drží 0 po celou regeneraci. DSLCR (`FD8A`) po tu dobu stojí a po dokončené
+regeneraci výrazně klesne, ne vždy na 0 (jednou na 36,2 km). Podrobně v [SOUHRN.md](SOUHRN.md).
 
 ## Rychlost adaptéru
 ~4,9 dotazu/s (205 ms ± 8 ms), 2050 dotazů bez chyby.
