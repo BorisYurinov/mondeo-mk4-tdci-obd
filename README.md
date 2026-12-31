@@ -26,6 +26,9 @@ pro Euro IV motor se veřejně skoro nic najít nedá.
 | `FD87` | NOFRE | počet nepovedených regenerací | A | DID existuje, hodnota 0 sedí; nula sama přepočet nedokazuje | `62FD8700` |
 | `09E2` | DP_DPF | tlak (rozdíl) na DPF | signed 16 bit / 80 kPa | ověřeno na jednom voze proti FORScanu, viz níže | `6209E2009B` = 1,94 kPa |
 
+**Částečně ověřený:** `113C` = povel EGR (FORScan `EGRVR`), (A·256+B)/327,67 %, příklad `62113C3BEA` = 46,8 %.
+Je to povel, ne skutečná poloha ventilu. Porovnání s FORScanem a využití při regeneraci: [SOUHRN.md](SOUHRN.md#povel-egr-113c).
+
 ### Jak je ověřen `09E2`
 Na jednom voze (Mondeo Mk4 2.0 TDCi QXBA, 2007) se mediány tlaku v pásmech MAF shodují s FORScanem v celém
 rozsahu pásem MAF 0–130 g/s. Čtení po ~2,5 s, hned po MAF. **Nešlo o souběžné měření** – porovnány dvě jízdy
@@ -98,6 +101,7 @@ Verified UDS DIDs for **Ford Mondeo Mk4 2.0 TDCi QXBA (103 kW, Euro IV, DPF)**, 
 `FD89` avg. distance between DPF regenerations, `FD8A` distance since completed regeneration,
 `FD88` distance since regeneration attempt (all `(A*256+B)/10` km), `FD87` failed regenerations (`A`),
 `09E2` DPF differential pressure (signed16/80 kPa, checked against FORScan on one car, not simultaneously).
+Partially verified: `113C` commanded EGR, `(A*256+B)/327.67` % (command, not actual valve position).
 `1445`, `03F4`, `03F5`, `046C`, `03B8` are not supported by this particular ECU (`7F 22 31`). Read-only.
 
 ## Licence

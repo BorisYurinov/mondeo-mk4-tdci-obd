@@ -1,6 +1,6 @@
 # Co víme o Mondeu Mk4 2.0 TDCi (QXBA) a jak moc je to ověřené
 
-Stav k 29. 12. 2026. Všechno je z **jednoho auta**: Ford Mondeo Mk4 liftback, 2.0 Duratorq TDCi QXBA (103 kW,
+Stav k 31. 12. 2026. Všechno je z **jednoho auta**: Ford Mondeo Mk4 liftback, 2.0 Duratorq TDCi QXBA (103 kW,
 Euro IV, DPF – neoriginální filtr), vyrobeno 12/2007. Jinde může platit něco jiného.
 
 **Stupně ověření**
@@ -22,6 +22,7 @@ Cíl je poznat za jízdy, že běží regenerace, a hlídat zanášení filtru. 
 | tlak na DPF (DP_DPF) | `22 09E2` | signed 16 bit / 80 kPa | ✅ (dvě jízdy, ne souběžně) |
 | km od smazání chyb (CLR_DIST) | `01 31` | A·256+B km | ✅ |
 | nepovedené regenerace (NOFRE) | `22 FD87` | A | 🟡 vždy 0 |
+| povel EGR (EGRVR) | `22 113C` | (A·256+B)/327,67 % | 🟡 viz [Povel EGR](#povel-egr-113c) |
 | otáčky, rychlost, chladicí kapalina, MAF, MAP, barometr, tlak v railu, zatížení, pedál, nasávaný vzduch, napětí | režim `01` | standardní OBD-II | ✅ |
 | chyby motoru | `19 02 FF` na `7E0` | – | ✅ (obecné `03`/`07` fordovské kódy neukázaly) |
 
@@ -34,7 +35,6 @@ Cíl je poznat za jízdy, že běží regenerace, a hlídat zanášení filtru. 
 | `FD86` | průměr nepovedených regenerací | A | stále 3 |
 | `168E` | teplota paliva v railu | neznámý | jen surová hodnota |
 | `16F0` | velikost pneu | A·256+B | stále 819 |
-| `113C` | EGR (?) | neznámý | s EGR ve FORScanu nesedí, nejspíš jiná veličina |
 | `FD16` | poloha lopatek turba (?) | neznámý | vztah k FORScanu je nelineární |
 | `FD84` | saze (model) | (A·256+B)/4 | stále 419,25 – u nás bez užitku |
 
@@ -77,6 +77,38 @@ poskočil z 303 na 379 km; jindy byl DSLRT o 0,5 km větší než DSLCR.
 5. Když DSLRT začne počítat a DSLCR neklesl, regenerace nedoběhla.
 
 Naše zařízení zatím žádnou regeneraci celou nezachytilo.
+
+## Povel EGR (`113C`)
+Přepočet **(A·256+B)/327,67 %**.
+
+Teplý motor, mimo regeneraci, mediány:
+
+| režim | FORScan `EGRVR` | naše `113C` | našich vzorků |
+|---|---|---|---|
+| volnoběh | 45 % | 46 % | 85 |
+| zátěž 10–20 % | 34 % | 36 % | 18 |
+| zátěž 20–30 % | 34 % | 40 % | 16 |
+| zátěž 30–40 % | 25 % | 30 % | 7 |
+| zátěž 40–50 % | 20 % | 26 % | 7 |
+| zátěž 50–60 % | 14 % | 22 % | 8 |
+| zátěž nad 80 % | 0 % | 0 % | 4 |
+| nejvyšší hodnota | 98,43 % | 98,43 % (`62113C7DFC`) | |
+
+🟡 **Proč ne ✅:** neměřeno současně, jen podobné jízdy. Ve středních zátěžích se čísla rozcházejí o 5–8 bodů
+a vzorků je málo.
+
+**Je to povel, ne skutečná poloha ventilu.** Zaseknutý ventil se z něj nepozná. DID pro polohu (`EGRVP_V`) neznáme.
+
+### EGR jako příznak regenerace (👁️ z logů FORScanu)
+Klidná jízda = teplý motor, přidaný plyn, zátěž 10–50 %, rychlost nad 30 km/h:
+
+| | EGR na nule | souvislá nula déle než 10 s |
+|---|---|---|
+| při regeneraci (3 regenerace) | 97 % času | 35× |
+| mimo regeneraci (6 logů) | asi 1 % času | nikdy, nejdéle 2 s |
+
+❓ Zavřený EGR déle než 10 s při klidné jízdě tedy nejspíš znamená regeneraci. Hodí se jako druhé potvrzení
+k `FD88` = 0. **Sám nestačí:** nulu ukazuje i při velké zátěži a často při brzdění motorem.
 
 ## Tlak na DPF a průtok vzduchu
 Zanesení se pozná porovnáním tlaku **při stejném MAF** a teplotě. Tabulka referenčních hodnot je v [README](README.md).
